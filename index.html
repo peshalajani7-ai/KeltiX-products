@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Keltix Pvt Ltd | KELTIX (PVT) LTD - ZYVYA & VELORA Product Catalog</title>
@@ -10,11 +9,6 @@
     <meta property="og:title" content="Keltix Pvt Ltd - Product Catalog">
     <meta property="og:description" content="Natural Care & Heritage Wellness Products by Keltix Pvt Ltd.">
     <meta property="og:type" content="website">
-    <link rel="stylesheet" href="style.css">
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KELTIX (PVT) LTD - Product Catalog</title>
     <link rel="stylesheet" href="style.css">
     <style>
         /* 3D HD Flying Butterfly Overlay */
@@ -67,27 +61,15 @@
         }
 
         @keyframes flapLeft3D {
-            0% {
-                transform: rotateY(12deg) rotateZ(-6deg) scaleX(0.96);
-            }
-            50% {
-                transform: rotateY(54deg) rotateZ(4deg) scaleX(0.56);
-            }
-            100% {
-                transform: rotateY(-24deg) rotateZ(-10deg) scaleX(1.04);
-            }
+            0% { transform: rotateY(12deg) rotateZ(-6deg) scaleX(0.96); }
+            50% { transform: rotateY(54deg) rotateZ(4deg) scaleX(0.56); }
+            100% { transform: rotateY(-24deg) rotateZ(-10deg) scaleX(1.04); }
         }
 
         @keyframes flapRight3D {
-            0% {
-                transform: rotateY(-12deg) rotateZ(6deg) scaleX(0.96);
-            }
-            50% {
-                transform: rotateY(-54deg) rotateZ(-4deg) scaleX(0.56);
-            }
-            100% {
-                transform: rotateY(24deg) rotateZ(10deg) scaleX(1.04);
-            }
+            0% { transform: rotateY(-12deg) rotateZ(6deg) scaleX(0.96); }
+            50% { transform: rotateY(-54deg) rotateZ(-4deg) scaleX(0.56); }
+            100% { transform: rotateY(24deg) rotateZ(10deg) scaleX(1.04); }
         }
 
         .butterfly-sparkle {
@@ -103,20 +85,227 @@
         }
 
         @keyframes sparkleFade {
-            0% {
-                opacity: 0.95;
-                transform: translate(-50%, -50%) scale(0.5);
-            }
-            100% {
-                opacity: 0;
-                transform: translate(-50%, -75%) scale(1.65);
-            }
+            0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.5); }
+            100% { opacity: 0; transform: translate(-50%, -75%) scale(1.65); }
+        }
+
+        /* Product Info / More Details Button & Modal Styles */
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .info-btn {
+            background: transparent;
+            color: #2d6a4f;
+            border: 1.5px solid #2d6a4f;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            font-family: inherit;
+        }
+
+        .info-btn:hover {
+            background: #2d6a4f;
+            color: #ffffff;
+        }
+
+        .zyvya-theme .info-btn {
+            color: #9e3b5b;
+            border-color: #9e3b5b;
+        }
+
+        .zyvya-theme .info-btn:hover {
+            background: #9e3b5b;
+            color: #ffffff;
+        }
+
+        .product-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 28, 22, 0.68);
+            backdrop-filter: blur(4px);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .product-modal-backdrop.active {
+            display: flex;
+        }
+
+        .product-modal {
+            background: #ffffff;
+            color: #1f2937;
+            width: 100%;
+            max-width: 580px;
+            max-height: 88vh;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+            border: 1px solid #d8e6df;
+            animation: modalPop 0.22s ease-out;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.94) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #1b4332, #2d6a4f);
+            color: #ffffff;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-header.zyvya-header {
+            background: linear-gradient(135deg, #6d213c, #9e3b5b);
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #f6d365;
+        }
+
+        .modal-subtitle {
+            margin: 2px 0 0;
+            font-size: 0.82rem;
+            color: #f9e6ec;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.16);
+            border: none;
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .modal-body {
+            padding: 20px 22px;
+            overflow-y: auto;
+            line-height: 1.65;
+            font-size: 0.94rem;
+            text-align: left;
+        }
+
+        .modal-section {
+            margin-bottom: 16px;
+        }
+
+        .modal-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-section h4 {
+            margin: 0 0 6px;
+            color: #1b4332;
+            font-size: 0.98rem;
+            border-bottom: 1px solid #e5ece8;
+            padding-bottom: 4px;
+        }
+
+        .zyvya-theme .modal-section h4,
+        .modal-section.zyvya-section h4 {
+            color: #7c2442;
+            border-bottom-color: #f3dbe3;
+        }
+
+        .modal-benefits {
+            margin: 0;
+            padding-left: 18px;
+        }
+
+        .modal-benefits li {
+            margin-bottom: 4px;
+        }
+
+        .modal-steps {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .modal-steps li {
+            margin-bottom: 4px;
+        }
+
+        .nutrition-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 0.86rem;
+        }
+
+        .nutrition-table th,
+        .nutrition-table td {
+            border: 1px solid #d8e2dc;
+            padding: 7px 10px;
+            text-align: left;
+        }
+
+        .nutrition-table th {
+            background: #f0f7f4;
+            color: #1b4332;
+            font-weight: 600;
+        }
+
+        .nutrition-meta {
+            font-size: 0.83rem;
+            color: #4b5563;
+            margin-bottom: 6px;
+        }
+
+        .modal-note {
+            font-size: 0.82rem;
+            color: #52606d;
+            background: #f8faf9;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border-left: 3px solid #d4af37;
+            margin-top: 10px;
+        }
+
+        .modal-footer {
+            padding: 14px 22px;
+            background: #f8faf9;
+            border-top: 1px solid #e5ece8;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
         }
 
         @media (max-width: 600px) {
             .butterfly-3d-actor {
                 width: 84px;
                 height: 66px;
+            }
+            .modal-body {
+                padding: 16px;
             }
         }
 
@@ -134,33 +323,28 @@
         <div id="butterfly-3d" class="butterfly-3d-actor" title="Click me!">
             <svg class="butterfly-3d-svg" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
                 <defs>
-                    <!-- HD Golden & Warm Amber Wing Gradients -->
                     <radialGradient id="hdForewingGrad" cx="35%" cy="35%" r="70%">
                         <stop offset="0%" stop-color="#fff4b8" />
                         <stop offset="32%" stop-color="#f3c64f" />
                         <stop offset="72%" stop-color="#c9931e" />
                         <stop offset="100%" stop-color="#6e4709" />
                     </radialGradient>
-
                     <radialGradient id="hdHindwingGrad" cx="40%" cy="35%" r="70%">
                         <stop offset="0%" stop-color="#ffe999" />
                         <stop offset="45%" stop-color="#dfaa2c" />
                         <stop offset="85%" stop-color="#966412" />
                         <stop offset="100%" stop-color="#4e3005" />
                     </radialGradient>
-
                     <linearGradient id="hdBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#5c3808" />
                         <stop offset="50%" stop-color="#2b1803" />
                         <stop offset="100%" stop-color="#7c5012" />
                     </linearGradient>
-
                     <linearGradient id="hdWingRim" x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stop-color="#fff8d6" />
                         <stop offset="50%" stop-color="#f7cf5c" />
                         <stop offset="100%" stop-color="#b88418" />
                     </linearGradient>
-
                     <filter id="wingGlow" x="-25%" y="-25%" width="150%" height="150%">
                         <feGaussianBlur stdDeviation="1.4" result="blur" />
                         <feMerge>
@@ -169,44 +353,24 @@
                         </feMerge>
                     </filter>
                 </defs>
-
-                <!-- Left Wings -->
                 <g class="wing-left" filter="url(#wingGlow)">
-                    <!-- Forewing Left -->
-                    <path d="M 48 41 C 32 10, 5 11, 8 36 C 10 49, 32 49, 48 43 Z"
-                          fill="url(#hdForewingGrad)" stroke="url(#hdWingRim)" stroke-width="1.8" />
-                    <!-- Hindwing Left -->
-                    <path d="M 48 44 C 28 46, 14 62, 24 74 C 34 83, 45 64, 48 47 Z"
-                          fill="url(#hdHindwingGrad)" stroke="url(#hdWingRim)" stroke-width="1.6" />
-                    <!-- Wing Veins & Pearl Spots -->
-                    <path d="M 46 41 C 33 24, 18 22, 13 33 M 45 42 C 31 35, 19 37, 14 41 M 46 46 C 34 56, 26 65, 26 71"
-                          fill="none" stroke="#fff3bd" stroke-width="0.9" opacity="0.75" />
+                    <path d="M 48 41 C 32 10, 5 11, 8 36 C 10 49, 32 49, 48 43 Z" fill="url(#hdForewingGrad)" stroke="url(#hdWingRim)" stroke-width="1.8" />
+                    <path d="M 48 44 C 28 46, 14 62, 24 74 C 34 83, 45 64, 48 47 Z" fill="url(#hdHindwingGrad)" stroke="url(#hdWingRim)" stroke-width="1.6" />
+                    <path d="M 46 41 C 33 24, 18 22, 13 33 M 45 42 C 31 35, 19 37, 14 41 M 46 46 C 34 56, 26 65, 26 71" fill="none" stroke="#fff3bd" stroke-width="0.9" opacity="0.75" />
                     <circle cx="20" cy="24" r="2.4" fill="#fffbe0" opacity="0.9" />
                     <circle cx="15" cy="33" r="1.6" fill="#fffbe0" opacity="0.8" />
                     <circle cx="29" cy="68" r="2.1" fill="#fffbe0" opacity="0.85" />
                 </g>
-
-                <!-- Right Wings -->
                 <g class="wing-right" filter="url(#wingGlow)">
-                    <!-- Forewing Right -->
-                    <path d="M 52 41 C 68 10, 95 11, 92 36 C 90 49, 68 49, 52 43 Z"
-                          fill="url(#hdForewingGrad)" stroke="url(#hdWingRim)" stroke-width="1.8" />
-                    <!-- Hindwing Right -->
-                    <path d="M 52 44 C 72 46, 86 62, 76 74 C 66 83, 55 64, 52 47 Z"
-                          fill="url(#hdHindwingGrad)" stroke="url(#hdWingRim)" stroke-width="1.6" />
-                    <!-- Wing Veins & Pearl Spots -->
-                    <path d="M 54 41 C 67 24, 82 22, 87 33 M 55 42 C 69 35, 81 37, 86 41 M 54 46 C 66 56, 74 65, 74 71"
-                          fill="none" stroke="#fff3bd" stroke-width="0.9" opacity="0.75" />
+                    <path d="M 52 41 C 68 10, 95 11, 92 36 C 90 49, 68 49, 52 43 Z" fill="url(#hdForewingGrad)" stroke="url(#hdWingRim)" stroke-width="1.8" />
+                    <path d="M 52 44 C 72 46, 86 62, 76 74 C 66 83, 55 64, 52 47 Z" fill="url(#hdHindwingGrad)" stroke="url(#hdWingRim)" stroke-width="1.6" />
+                    <path d="M 54 41 C 67 24, 82 22, 87 33 M 55 42 C 69 35, 81 37, 86 41 M 54 46 C 66 56, 74 65, 74 71" fill="none" stroke="#fff3bd" stroke-width="0.9" opacity="0.75" />
                     <circle cx="80" cy="24" r="2.4" fill="#fffbe0" opacity="0.9" />
                     <circle cx="85" cy="33" r="1.6" fill="#fffbe0" opacity="0.8" />
                     <circle cx="71" cy="68" r="2.1" fill="#fffbe0" opacity="0.85" />
                 </g>
-
-                <!-- 3D Thorax & Abdomen -->
                 <ellipse cx="50" cy="44" rx="3.4" ry="15" fill="url(#hdBodyGrad)" stroke="#f6cf5c" stroke-width="0.9" />
                 <circle cx="50" cy="27" r="3.2" fill="url(#hdBodyGrad)" stroke="#f6cf5c" stroke-width="0.9" />
-
-                <!-- Graceful Antennae -->
                 <path d="M 48.5 25 C 43 13, 35 10, 31 12" fill="none" stroke="#f7cf5c" stroke-width="1.5" stroke-linecap="round" />
                 <path d="M 51.5 25 C 57 13, 65 10, 69 12" fill="none" stroke="#f7cf5c" stroke-width="1.5" stroke-linecap="round" />
                 <circle cx="31" cy="12" r="1.8" fill="#fff5c0" />
@@ -215,10 +379,9 @@
         </div>
     </div>
 
-    <!-- Header Section: රන්වන් සමනලයෙක් සහ ශාක පත්‍ර සහිත Header එක -->
+    <!-- Header Section -->
     <header>
         <div class="header-row">
-            <!-- වම් පැත්තේ රන්වන් ශාක අත්ත (SVG) -->
             <svg class="botanical-accent float-slow" viewBox="0 0 100 100" width="68" height="68" aria-hidden="true">
                 <path d="M 18 82 C 20 45, 48 20, 84 18 C 82 54, 56 80, 18 82 Z" fill="none" stroke="#d4af37" stroke-width="2.5" />
                 <path d="M 18 82 Q 50 50 82 20" fill="none" stroke="#d4af37" stroke-width="2" />
@@ -226,15 +389,11 @@
             </svg>
 
             <div class="header-center">
-                <!-- Title එකට උඩින් පියාඹන රන්වන් සමනලයා (SVG) -->
                 <svg class="butterfly-icon" viewBox="0 0 100 70" width="54" height="38" aria-hidden="true">
-                    <!-- Left Wings -->
                     <path d="M 48 36 C 25 10, 6 16, 14 38 C 18 46, 36 44, 48 38 Z" fill="rgba(212,175,55,0.25)" stroke="#e5c158" stroke-width="2"/>
                     <path d="M 48 39 C 30 44, 20 58, 32 62 C 42 64, 47 50, 48 41 Z" fill="rgba(212,175,55,0.2)" stroke="#e5c158" stroke-width="2"/>
-                    <!-- Right Wings -->
                     <path d="M 52 36 C 75 10, 94 16, 86 38 C 82 46, 64 44, 52 38 Z" fill="rgba(212,175,55,0.25)" stroke="#e5c158" stroke-width="2"/>
                     <path d="M 52 39 C 70 44, 80 58, 68 62 C 58 64, 53 50, 52 41 Z" fill="rgba(212,175,55,0.2)" stroke="#e5c158" stroke-width="2"/>
-                    <!-- Body & Antennae -->
                     <line x1="50" y1="26" x2="50" y2="54" stroke="#e5c158" stroke-width="2.5" stroke-linecap="round"/>
                     <path d="M 49 26 Q 43 16 38 15 M 51 26 Q 57 16 62 15" fill="none" stroke="#e5c158" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
@@ -247,7 +406,6 @@
                 </div>
             </div>
 
-            <!-- දකුණු පැත්තේ රන්වන් ශාක අත්ත (SVG) -->
             <svg class="botanical-accent float-slow-delay" viewBox="0 0 100 100" width="68" height="68" aria-hidden="true">
                 <path d="M 82 82 C 80 45, 52 20, 16 18 C 18 54, 44 80, 82 82 Z" fill="none" stroke="#d4af37" stroke-width="2.5" />
                 <path d="M 82 82 Q 50 50 18 20" fill="none" stroke="#d4af37" stroke-width="2" />
@@ -256,9 +414,8 @@
         </div>
     </header>
 
-    <!-- BRAND 1: ZYVYA NECTARA RANGE (මල් තේමාව සමඟ) -->
+    <!-- BRAND 1: ZYVYA NECTARA RANGE -->
     <section id="zyvya" class="brand-section zyvya-theme">
-        <!-- පසුබිමේ කෙළවරේ ලස්සන මල් සැරසිල්ල (SVG) -->
         <svg class="corner-decor top-right-decor" viewBox="0 0 120 120" width="110" height="110" aria-hidden="true">
             <g fill="#e899ab" opacity="0.35">
                 <ellipse cx="60" cy="30" rx="14" ry="26" />
@@ -274,11 +431,9 @@
         </svg>
 
         <div class="brand-header">
-            <!-- Zyvya logo.jpg -->
             <img src="images/Zyvya logo.JPG" alt="ZYVYA Logo" class="brand-logo" onerror="this.style.display='none'">
 
             <div class="title-with-flower">
-                <!-- වම් පැත්තේ නෙළුම්/රෝස මල (SVG) -->
                 <svg viewBox="0 0 80 60" width="44" height="34" aria-hidden="true">
                     <path d="M40 10 C32 25, 32 42, 40 50 C48 42, 48 25, 40 10 Z" fill="#d97b93"/>
                     <path d="M40 50 C25 45, 16 32, 22 18 C32 24, 37 36, 40 50 Z" fill="#e89cb0"/>
@@ -289,7 +444,6 @@
 
                 <h2>ZYVYA - NECTARA RANGE</h2>
 
-                <!-- දකුණු පැත්තේ නෙළුම්/රෝස මල (SVG) -->
                 <svg viewBox="0 0 80 60" width="44" height="34" aria-hidden="true">
                     <path d="M40 10 C32 25, 32 42, 40 50 C48 42, 48 25, 40 10 Z" fill="#d97b93"/>
                     <path d="M40 50 C25 45, 16 32, 22 18 C32 24, 37 36, 40 50 Z" fill="#e89cb0"/>
@@ -308,9 +462,12 @@
                 <h3>Nectara Vitalizing Hair Oil</h3>
                 <p class="size">100ml</p>
                 <p class="price">LKR 2,150</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Vitalizing%20Hair%20Oil%20(LKR%202,150)" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('hair-oil')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Vitalizing%20Hair%20Oil%20(LKR%202,150)" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- shampooo.PNG -->
@@ -319,9 +476,12 @@
                 <h3>Nectara Strength & Shine Shampoo</h3>
                 <p class="size">200ml</p>
                 <p class="price">LKR 1,200</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Strength%20%26%20Shine%20Shampoo%20(LKR%201,200)" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('shampoo')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Strength%20%26%20Shine%20Shampoo%20(LKR%201,200)" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- conditioner.PNG -->
@@ -330,9 +490,12 @@
                 <h3>Nectara Silk-Finish Conditioner</h3>
                 <p class="size">200ml</p>
                 <p class="price">LKR 1,300</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Silk-Finish%20Conditioner%20(LKR%201,300)" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('conditioner')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Silk-Finish%20Conditioner%20(LKR%201,300)" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- alovera gel.PNG -->
@@ -341,20 +504,26 @@
                 <h3>Nectara Pure Soothing Gel (Aloe)</h3>
                 <p class="size">250ml</p>
                 <p class="price">LKR 1,500</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Pure%20Soothing%20Gel%20(LKR%201,500)" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('aloe-gel')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Pure%20Soothing%20Gel%20(LKR%201,500)" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- night cream.PNG -->
             <div class="product-card">
                 <img src="images/product/night cream.PNG" alt="Gluta-Saffron Night Cream">
                 <h3>Gluta-Saffron Radiant Night Cream</h3>
-                <p class="size">50g</p>
+                <p class="size">50g / 50ml</p>
                 <p class="price">LKR 3,200</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Gluta-Saffron%20Night%20Cream%20(LKR%203,200)" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('night-cream')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Gluta-Saffron%20Night%20Cream%20(LKR%203,200)" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- sun protection.PNG -->
@@ -363,9 +532,12 @@
                 <h3>Saffron-Shield Sun Protection SPF 50</h3>
                 <p class="size">100ml</p>
                 <p class="price">LKR 4,200</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Saffron-Shield%20SPF%2050%20(LKR%204,200)" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('sun-protection')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Saffron-Shield%20SPF%2050%20(LKR%204,200)" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- body milk.PNG -->
@@ -374,9 +546,12 @@
                 <h3>Venivel & Turmeric Glow Body Milk</h3>
                 <p class="size">200ml</p>
                 <p class="price">LKR 1,750</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Venivel%20%26%20Turmeric%20Body%20Milk%20(LKR%201,750)" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('body-milk')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Venivel%20%26%20Turmeric%20Body%20Milk%20(LKR%201,750)" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- face wash.PNG -->
@@ -385,9 +560,12 @@
                 <h3>Nectara Petal Soft Rose Face Wash</h3>
                 <p class="size">100ml</p>
                 <p class="price">LKR 1,050</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Petal%20Soft%20Rose%20Face%20Wash%20(LKR%201,050)" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('face-wash')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Petal%20Soft%20Rose%20Face%20Wash%20(LKR%201,050)" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- body wash.PNG -->
@@ -396,16 +574,18 @@
                 <h3>Nectara Soothing Lavender Body Wash</h3>
                 <p class="size">200ml</p>
                 <p class="price">LKR 1,650</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Soothing%20Lavender%20Body%20Wash%20(LKR%201,650)" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('body-wash')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Soothing%20Lavender%20Body%20Wash%20(LKR%201,650)" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- BRAND 2: VELORA HERITAGE (ඖෂධීය ශාක සහ තේ කොළ තේමාව සමඟ) -->
+    <!-- BRAND 2: VELORA HERITAGE -->
     <section id="velora" class="brand-section velora-theme">
-        <!-- පසුබිමේ කෙළවරේ ඖෂධීය ශාක අත්ත (SVG) -->
         <svg class="corner-decor top-right-decor" viewBox="0 0 120 120" width="115" height="115" aria-hidden="true">
             <g stroke="#2d6a4f" fill="#40916c" opacity="0.28">
                 <path d="M 20 100 Q 60 60 100 20" fill="none" stroke-width="3" stroke-linecap="round"/>
@@ -418,11 +598,9 @@
         </svg>
 
         <div class="brand-header">
-            <!-- Velora logo.jpeg -->
             <img src="images/Velora logo.JPG" alt="VELORA Logo" class="brand-logo" onerror="this.style.display='none'">
 
             <div class="title-with-flower">
-                <!-- වම් පැත්තේ ඖෂධීය තේ දළු (SVG) -->
                 <svg viewBox="0 0 70 60" width="42" height="34" aria-hidden="true">
                     <path d="M35 52 Q35 28 35 12" stroke="#2d6a4f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
                     <path d="M35 24 C24 12, 12 16, 18 28 C24 34, 31 30, 35 24 Z" fill="#40916c"/>
@@ -433,7 +611,6 @@
 
                 <h2>VELORA HERITAGE</h2>
 
-                <!-- දකුණු පැත්තේ ඖෂධීය තේ දළු (SVG) -->
                 <svg viewBox="0 0 70 60" width="42" height="34" aria-hidden="true">
                     <path d="M35 52 Q35 28 35 12" stroke="#2d6a4f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
                     <path d="M35 24 C24 12, 12 16, 18 28 C24 34, 31 30, 35 24 Z" fill="#40916c"/>
@@ -450,73 +627,119 @@
             <div class="product-card">
                 <img src="images/product/green tea.jpeg" alt="Natural Green Tea">
                 <h3>Natural Green Tea</h3>
+                <p class="size">250g | 100% Organic</p>
                 <p class="price">Inquire for Price</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Natural%20Green%20Tea" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('green-tea')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Natural%20Green%20Tea" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- suwadal.jpeg -->
             <div class="product-card">
                 <img src="images/product/suwadal.jpeg" alt="Suwadel Porridge">
                 <h3>Suwadel Porridge</h3>
+                <p class="size">100g (10 Servings)</p>
                 <p class="price">Inquire for Price</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Suwadel%20Porridge" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('suwadel')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Suwadel%20Porridge" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- heenati.PNG -->
             <div class="product-card">
                 <img src="images/product/heenati.PNG" alt="Heenati Porridge">
                 <h3>Heenati Porridge</h3>
+                <p class="size">100g (10 Servings)</p>
                 <p class="price">Inquire for Price</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Heenati%20Porridge" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('heenati')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Heenati%20Porridge" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- horse gram.PNG -->
             <div class="product-card">
                 <img src="images/product/horse gram.PNG" alt="Horse Gram Porridge">
                 <h3>Horse Gram Porridge</h3>
+                <p class="size">100g (10 Servings)</p>
                 <p class="price">Inquire for Price</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Horse%20Gram%20Porridge" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('horse-gram')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Horse%20Gram%20Porridge" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- ingini brew.PNG -->
             <div class="product-card">
                 <img src="images/product/ingini brew.PNG" alt="Clearing Nut Ingini Brew">
                 <h3>Clearing Nut (Ingini) Brew</h3>
+                <p class="size">250g | Inginee Power Drink</p>
                 <p class="price">Inquire for Price</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Clearing%20Nut%20Ingini%20Brew" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('ingini')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Clearing%20Nut%20Ingini%20Brew" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- welness brew.PNG -->
             <div class="product-card">
                 <img src="images/product/welness brew.PNG" alt="Ganorish Wellness Brew">
                 <h3>Ganorish Wellness Brew</h3>
+                <p class="size">250g | 3-in-1 Ganoderma Coffee</p>
                 <p class="price">Inquire for Price</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Ganorish%20Wellness%20Brew" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('ganorish')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Ganorish%20Wellness%20Brew" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
 
             <!-- GC porridge.PNG -->
             <div class="product-card">
                 <img src="images/product/GC porridge.PNG" alt="Golden Corn Porridge">
                 <h3>Golden Corn Porridge</h3>
+                <p class="size">100g (10 Servings)</p>
                 <p class="price">Inquire for Price</p>
-                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Golden%20Corn%20Porridge" target="_blank" class="wa-btn">
-                    Order via WhatsApp
-                </a>
+                <div class="card-actions">
+                    <button type="button" class="info-btn" onclick="openProductModal('golden-corn')">ℹ️ More Details</button>
+                    <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Golden%20Corn%20Porridge" target="_blank" class="wa-btn">
+                        Order via WhatsApp
+                    </a>
+                </div>
             </div>
         </div>
     </section>
+
+    <!-- Product Details Modal -->
+    <div id="productModalBackdrop" class="product-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+        <div class="product-modal">
+            <div id="modalHeader" class="modal-header">
+                <div>
+                    <h3 id="modalProductTitle">Product Details</h3>
+                    <p id="modalProductMeta" class="modal-subtitle"></p>
+                </div>
+                <button type="button" class="modal-close" aria-label="Close" onclick="closeProductModal()">✕</button>
+            </div>
+            <div id="modalProductBody" class="modal-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="info-btn" onclick="closeProductModal()">Close</button>
+                <a id="modalWhatsAppBtn" href="#" target="_blank" class="wa-btn">Order via WhatsApp</a>
+            </div>
+        </div>
+    </div>
 
     <!-- Floating WhatsApp Button -->
     <a href="https://wa.me/94741302643?text=Hello!%20I%20visited%20your%20website%20and%20want%20to%20inquire%20about%20your%20products." class="floating-wa" target="_blank">
@@ -527,15 +750,533 @@
     <footer>
         <div class="footer-powered">
             <span>Powered by</span>
-            <!-- company logo.jpeg -->
             <img src="images/company logo.JPG" alt="KELTIX Logo" class="footer-logo" onerror="this.style.display='none'">
         </div>
-        <p>© 2026 KELTIX (PVT) LTD. All Rights Reserved.</p>
+        <p>©️ 2026 KELTIX (PVT) LTD. All Rights Reserved.</p>
     </footer>
 
 </body>
 
 <script>
+const PRODUCT_DETAILS = {
+    /* ================= ZYVYA NECTARA RANGE ================= */
+    "hair-oil": {
+        theme: "zyvya",
+        title: "ZYVYA Nectara - Vitalizing Hair Oil",
+        meta: "100ml | Personal Care by Keltix",
+        waText: "Hello! I would like to order: ZYVYA Nectara Vitalizing Hair Oil (LKR 2,150)",
+        benefitsTitle: "ප්‍රතිලාභ (Benefits)",
+        benefits: [
+            "සාම්ප්‍රදායික ආයුර්වේදීය ඖෂධීය ශාකවලින් නිෂ්පාදනය කර ඇත.",
+            "හිස්කබල පෝෂණය කිරීමට උපකාරී වේ.",
+            "හිසකෙස් ශක්තිමත් කිරීමට උපකාරී වේ.",
+            "හිසකෙස්වල ස්වභාවික මෘදු බව සහ දීප්තිය නැවත ලබා දීමට උපකාරී වේ.",
+            "කෘතිම වර්ණක (Artificial Colours) අඩංගු නොවේ."
+        ],
+        usageTitle: "භාවිතා කරන ආකාරය",
+        steps: [
+            "වියළි හිස්කබලට සහ හිසකෙස් මුල සිට අග දක්වා තෙල් ආලේප කරන්න.",
+            "ඇඟිලි තුඩුවලින් මෘදු ලෙස සම්බාහනය කරන්න.",
+            "හිසකෙස් ගැලවීම වැඩි නම් දිනපතා භාවිතා කරන්න.",
+            "පීනස (Sinus) අපහසුතා ඇති අය රාත්‍රී කාලයේ භාවිතා කිරීමෙන් වළකින්න."
+        ],
+        ingredientsTitle: "අඩංගු ද්‍රව්‍ය",
+        ingredients: "Gotukola, Mukunuwenna, Lunuwila, Savandhara, Nutmeg, Ginger, Pepper, Aralu, Bulu, Amla, Fenugreek, Mehendi, Neem Leaves, Curry Leaves, Ceylon Olive Leaves, Garlic, Gingily Oil, Castor Oil, Cow Ghee, Vitamin E",
+        note: "Personal Care by Keltix • Natural Ingredients • Paraben Free • Cruelty Free."
+    },
+    "shampoo": {
+        theme: "zyvya",
+        title: "ZYVYA Nectara - Strength & Shine Shampoo",
+        meta: "200ml | Personal Care by Keltix",
+        waText: "Hello! I would like to order: ZYVYA Nectara Strength & Shine Shampoo (LKR 1,200)",
+        benefitsTitle: "ප්‍රතිලාභ (Benefits)",
+        benefits: [
+            "හිසකෙස් සහ හිස්කබල මෘදු ලෙස පිරිසිදු කරයි.",
+            "හිසකෙස්වල ශක්තිය වැඩි කිරීමට උපකාරී වේ.",
+            "හිසකෙස්වල ස්වභාවික දීප්තිය (Shine) වැඩි කරයි.",
+            "හිස්කබල පිරිසිදුව හා ප්‍රබෝධමත්ව තබා ගැනීමට උපකාරී වේ.",
+            "ශාකමය (Herbal) සංයෝග අඩංගු වේ."
+        ],
+        usageTitle: "භාවිතා කරන ආකාරය",
+        steps: [
+            "හිසකෙස් හොඳින් තෙත් කරන්න.",
+            "අවශ්‍ය ප්‍රමාණයට Shampoo ගෙන හිසකෙස් සහ හිස්කබල මත යොදන්න.",
+            "හොඳින් පෙන ඇති වන තෙක් මෘදු ලෙස සම්බාහනය කරන්න.",
+            "පිරිසිදු ජලයෙන් හොඳින් සෝදා හරින්න.",
+            "අවශ්‍ය නම් නැවත වරක් භාවිතා කළ හැකිය."
+        ],
+        ingredientsTitle: "අඩංගු ද්‍රව්‍ය",
+        ingredients: "Aqua, Ammonium Lauryl Ether Sulphate, Sodium Lauryl Ether Sulphate, Cocodiethanolamine, Cocamidopropyl Betaine, Glycerine, Sodium PCA, Di Sodium EDTA, Glycol Distearate, Sodium Benzoate, Polyquaternium-7, Sodium Chloride, Citric Acid, Phenoxyethanol, DMDM Hydantoin, Egg Protein, Benzophenone-4, Perfume, CI 19140",
+        note: "සටහන: Herbal formulation එක කාලයත් සමඟ වර්ණය වෙනස් විය හැකිය. එය නිෂ්පාදනයේ සාමාන්‍ය ස්වභාවයකි."
+    },
+    "conditioner": {
+        theme: "zyvya",
+        title: "ZYVYA Nectara - Silk-Finish Conditioner",
+        meta: "200ml | Personal Care by Keltix",
+        waText: "Hello! I would like to order: ZYVYA Nectara Silk-Finish Conditioner (LKR 1,300)",
+        benefitsTitle: "ප්‍රතිලාභ (Benefits)",
+        benefits: [
+            "Neelyadi Tailam අඩංගු බැවින් හිසකෙස් වර්ධනයට උපකාරී වේ.",
+            "හිස්කබල පෝෂණය කර හිසකෙස් මුල් ශක්තිමත් කරයි.",
+            "හිසකෙස් වර්ධනය ප්‍රවර්ධනය කරයි.",
+            "Aloe Vera Extract සහ Pro Vitamin B5 අඩංගු බැවින් හිසකෙස්වල ස්වභාවික තෙතමනය නැවත ලබා දීමට උපකාරී වේ.",
+            "හිසකෙස් මෘදු, සිනිඳු හා දිලිසෙන පෙනුමක් ලබා දෙයි.",
+            "හිසකෙස්වල සමස්ත සෞඛ්‍යය වැඩිදියුණු කිරීමට උපකාරී වේ."
+        ],
+        usageTitle: "භාවිතා කරන ආකාරය",
+        steps: [
+            "Shampoo කිරීමෙන් පසු තෙත් හිසකෙස් මත අවශ්‍ය ප්‍රමාණයට Conditioner යොදන්න.",
+            "හිසකෙස් පුරා සමානව තවරන්න.",
+            "මිනිත්තු 2-3 ක් තබන්න.",
+            "පිරිසිදු ජලයෙන් හොඳින් සෝදා හරින්න."
+        ],
+        ingredientsTitle: "අඩංගු ද්‍රව්‍ය",
+        ingredients: "Aqua, Glycol Stearate, Cetyl Alcohol, Mineral Oil, Glycerin, Polysorbate 20, Cetrimonium Chloride, Dimethicone, Phenoxyethanol, DMDM Hydantoin, Perfume, CI 19140, CI 42090",
+        note: "Personal Care by Keltix • Gentle & Safe for Daily Use."
+    },
+    "aloe-gel": {
+        theme: "zyvya",
+        title: "ZYVYA Nectara - Aloe Vera Pure Soothing Gel",
+        meta: "250ml | 99% Natural Aloe Vera Extract",
+        waText: "Hello! I would like to order: ZYVYA Nectara Pure Soothing Gel (LKR 1,500)",
+        benefitsTitle: "ප්‍රතිලාභ (Benefits)",
+        benefits: [
+            "99% ස්වාභාවික ඇලෝවෙරා සාරය අඩංගු මෙම ජෙල් සමට සන්සුන් බවක් ලබාදීමට සහ තෙතමනය පවත්වා ගැනීමට උපකාරී වේ.",
+            "තුවාල, කැපුම්, සුළු පිළිස්සුම් සහ හිරු රශ්මියෙන් (Sunburn) ඇතිවන අපහසුතා සමනය කිරීමට උපකාරී වේ.",
+            "වියළි සහ පතුරු වැටෙන (Flaky) සමට සහනය ලබාදේ.",
+            "සමට තෙතමනය (Hydration) ලබාදේ.",
+            "සම මෘදු කර ප්‍රබෝධමත් කිරීමට උපකාරී වේ.",
+            "ඉක්මනින් සමට උරාගන්නා (Fast Absorbing) Gel එකකි.",
+            "Hair Removal කිරීමෙන් පසු සහ Wax කිරීමෙන් පසු සම රැකබලා ගැනීමට සුදුසුය.",
+            "හිසකෙස් සකස් (Styling) කිරීමේදී ස්වභාවික පෙනුමක් ලබාදීමට සහ සැහැල්ලු තෙතමනයක් ලබාදීමට උපකාරී වේ."
+        ],
+        usageTitle: "භාවිතා කරන ආකාරය",
+        steps: [
+            "පිරිසිදු කළ සම මත අවශ්‍ය ප්‍රමාණයක් ගන්න.",
+            "සම්පූර්ණයෙන්ම සමට උරාගන්නා තුරු මෘදු ලෙස මසාජ් කරන්න.",
+            "Hair Gel එකක් ලෙසද භාවිතා කළ හැක.",
+            "දිනපතා භාවිතා කළ හැක."
+        ],
+        ingredientsTitle: "අඩංගු ද්‍රව්‍ය",
+        ingredients: "Aqua, Aloe Vera (Aloe barbadensis) Extract - 99%, Glycerine, Niacinamide, Carbomer, Triethanolamine, Phenoxyethanol, DMDM Hydantoin, Allantoin, Salicylic Acid, Disodium EDTA, Sodium Benzoate, Methylisothiazolinone, Perfume",
+        note: "සැලකිල්ල: භාවිතා කිරීමෙන් පසු රතු වීම, කැසීම හෝ දැවිල්ල ඇති වුවහොත්, නිෂ්පාදනය සෝදා ඉවත් කර භාවිතය නවත්වන්න."
+    },
+    "night-cream": {
+        theme: "zyvya",
+        title: "ZYVYA Nectara - Gluta-Saffron Radiant Fairness Night Cream",
+        meta: "50g / 50ml | Personal Care by Keltix",
+        waText: "Hello! I would like to order: ZYVYA Gluta-Saffron Night Cream (LKR 3,200)",
+        benefitsTitle: "ප්‍රතිලාභ (Benefits)",
+        benefits: [
+            "Glutathione, Saffron සහ Licorice Root Extract සමඟ නිපදවූ සම සත්කාර ක්‍රීම් එකකි.",
+            "සමට අවශ්‍ය තෙතමනය ලබා දීමට උපකාරී වේ.",
+            "සම පෝෂණය කර මෘදු හා සුමට බව පවත්වා ගැනීමට උපකාරී වේ.",
+            "සමට දීප්තිමත් හා නැවුම් පෙනුමක් ලබා දීමට උපකාරී වේ.",
+            "රාත්‍රී කාලයේ සම රැකබලා ගැනීමට සුදුසුය."
+        ],
+        usageTitle: "භාවිතා කරන ආකාරය",
+        steps: [
+            "මුහුණ සහ බෙල්ල හොඳින් පිරිසිදු කරන්න.",
+            "අවශ්‍ය ප්‍රමාණයක් ගෙන මුහුණ සහ බෙල්ල පුරා මෘදු ලෙස ආලේප කර සම්බාහනය කරන්න.",
+            "හොඳම ප්‍රතිඵල සඳහා සෑම රාත්‍රියකම භාවිතා කරන්න."
+        ],
+        ingredientsTitle: "අඩංගු ද්‍රව්‍ය",
+        ingredients: "Glutathione, Saffron Extract, Licorice Root Extract, Niacinamide (Vitamin B3), Hyaluronic Acid, Vitamin E, Shea Butter, Glycerin, Aqua, Cetyl Alcohol, Glyceryl Monostearate, Mineral Oil, Phenoxyethanol, Triethanolamine, Allantoin, Sodium Acrylate Copolymer, Fragrance (Perfume)",
+        note: "සටහන: බාහිර භාවිතයට පමණි. ඇස්වලට නොයන්න. ළමුන්ට ළඟා නොවන ස්ථානයක තබා ගන්න. නිෂ්පාදිත දිනයෙන් මාස 36ක් ඇතුළත භාවිතා කරන්න."
+    },
+    "sun-protection": {
+        theme: "zyvya",
+        title: "ZYVYA Nectara - Saffron-Shield Sun Protection SPF 50",
+        meta: "100ml | Personal Care by Keltix",
+        waText: "Hello! I would like to order: ZYVYA Saffron-Shield SPF 50 (LKR 4,200)",
+        benefitsTitle: "ප්‍රතිලාභ (Benefits)",
+        benefits: [
+            "SPF 30+ / SPF 50 Sun Protection Cream එකකි.",
+            "සම වියළීම, දූෂණය සහ UV කිරණවල අහිතකර බලපෑම්වලින් සම ආරක්ෂා කිරීමට උපකාරී වේ.",
+            "ප්‍රතිඔක්සිකාරක (Antioxidant) ගුණ අඩංගු නිසා සමේ සෛල ආරක්ෂා කිරීමට උපකාරී වේ.",
+            "සමේ සෛලවල ආයු කාලය දිගු කිරීමට සහ ස්වභාවික ආරක්ෂක ක්‍රියාවලියට සහාය වේ.",
+            "Glutathione සහ Saffron එකතුව සමේ දීප්තිය වැඩි කිරීමට උපකාරී වේ.",
+            "Multivitamin B සහ C සමඟ සම පෝෂණය කර ශක්තිමත් කිරීමට උපකාරී වේ."
+        ],
+        usageTitle: "භාවිතා කරන ආකාරය",
+        steps: [
+            "අවශ්‍ය ප්‍රමාණයට ක්‍රීම් ගන්න.",
+            "මුහුණේ හෝ අවශ්‍ය සම මත සමානව තවරන්න.",
+            "හොඳින් සමට උරා ගන්නා තෙක් මෘදු ලෙස සම්බාහනය කරන්න."
+        ],
+        ingredientsTitle: "අඩංගු ද්‍රව්‍ය",
+        ingredients: "Aqua, Saffron (Crocus sativus L.), Stearic Acid, Cetyl Alcohol, PEG 150 Distearate, Niacinamide, Glycerin, Glutathione, Magnesium Ascorbyl Phosphate, a-Tocopherol, Propylene Glycol, Disodium EDTA, Sodium Benzoate, Phenoxyethanol, Acrylates Copolymer, Butyl Methoxydibenzoylmethane, Ethylhexyl Methoxycinnamate, CI No. 16255, Fragrance",
+        note: "Personal Care by Keltix • For All Skin & Hair Types."
+    },
+    "body-milk": {
+        theme: "zyvya",
+        title: "ZYVYA Nectara - Venivel & Turmeric Glow Body Milk",
+        meta: "200ml | Personal Care by Keltix",
+        waText: "Hello! I would like to order: ZYVYA Venivel & Turmeric Body Milk (LKR 1,750)",
+        benefitsTitle: "ප්‍රතිලාභ (Benefits)",
+        benefits: [
+            "සම පැහැපත් හා දීප්තිමත් පෙනුමක් ලබා දීමට උපකාරී වේ.",
+            "Venivel සහ කස්තුරි කහ (Musk Turmeric) අඩංගු බැවින් සම පෝෂණය කිරීමට උපකාරී වේ.",
+            "Melanin නිෂ්පාදනය අවම කිරීමට සහ හිරු එළියෙන් සමට වන හානිය අඩු කිරීමට උපකාරී වේ.",
+            "Vitamin B3 (Niacinamide) අඩංගු බැවින් සමේ දීප්තිය වැඩි කිරීමට උපකාරී වේ.",
+            "කළු ලප සහ හිරු පිළිස්සීමෙන් ඇති වූ අඳුරු පැල්ලම් අවම කිරීමට උපකාරී වේ.",
+            "සමට තෙතමනය ලබාදී මෘදු, පැහැපත් සහ ප්‍රභාවත් පෙනුමක් ලබා දීමට උපකාරී වේ."
+        ],
+        usageTitle: "භාවිතා කරන ආකාරය",
+        steps: [
+            "සම පිරිසිදු කර වියළා ගන්න.",
+            "අවශ්‍ය ප්‍රමාණයට Body Milk ගෙන සම මත ඒකාකාරව ආලේප කරන්න.",
+            "සමට හොඳින් උරා ගන්නා තෙක් මෘදු ලෙස සම්බාහනය කරන්න.",
+            "හොඳම ප්‍රතිඵල සඳහා දිනපතා භාවිතා කරන්න."
+        ],
+        ingredientsTitle: "අඩංගු ද්‍රව්‍ය",
+        ingredients: "Aqua, Stearic Acid, PEG 100 Stearate, Cetyl Alcohol, Glycerine, Mineral Oil, Disodium EDTA, Allantoin, Carbomer, Triethanolamine, DMDM Hydantoin, Phenoxyethanol, Benzophenone-4, Polysorbate 20, Titanium Dioxide, Niacinamide (Vitamin B3), Arbutin, Gold Dust, CI 19140, CI 15985, Perfume",
+        note: "Personal Care by Keltix • Natural Ingredients • Paraben Free • Cruelty Free."
+    },
+    "face-wash": {
+        theme: "zyvya",
+        title: "ZYVYA Nectara - Petal Soft Rose Face Wash",
+        meta: "100ml | Personal Care by Keltix",
+        waText: "Hello! I would like to order: ZYVYA Petal Soft Rose Face Wash (LKR 1,050)",
+        benefitsTitle: "ප්‍රතිලාභ (Benefits)",
+        benefits: [
+            "ස්වභාවික Rose Petal Extracts අඩංගු වේ.",
+            "සමේ ඇති අපිරිසිදු ද්‍රව්‍ය හා අතිරික්ත තෙල් මෘදු ලෙස පිරිසිදු කරයි.",
+            "සමේ ඇති අඳුරු ලප (Dark Spots) අවම කිරීමට උපකාරී වේ.",
+            "සමේ ස්වභාවික තෙතමනය ආරක්ෂා කරයි.",
+            "සම මෘදු, සිනිඳු සහ ප්‍රබෝධමත් පෙනුමක් ලබා ගැනීමට උපකාරී වේ.",
+            "දෛනික භාවිතයට සුදුසු Face Wash එකකි."
+        ],
+        usageTitle: "භාවිතා කරන ආකාරය",
+        steps: [
+            "අතට අවශ්‍ය ප්‍රමාණයක් ගන්න.",
+            "මුහුණ තෙත් කර Face Wash එක යොදන්න.",
+            "මෘදු ලෙස සම්බාහනය කර හොඳින් පෙන ඇති කරන්න.",
+            "පිරිසිදු ජලයෙන් හොඳින් සෝදා හරින්න."
+        ],
+        ingredientsTitle: "අඩංගු ද්‍රව්‍ය",
+        ingredients: "Aqua, Saffron (Crocus sativus L.), Stearic Acid, Cetyl Alcohol, PEG 150 Distearate, Niacinamide, Glycerin, Glutathione, Magnesium Ascorbyl Phosphate, a-Tocopherol, Propylene Glycol, Disodium EDTA, Sodium Benzoate, Phenoxyethanol, Acrylates Copolymer, Butyl Methoxydibenzoylmethane, Ethylhexyl Methoxycinnamate, CI No. 16255, Fragrance",
+        note: "Personal Care by Keltix • Gentle & Safe for Daily Use."
+    },
+    "body-wash": {
+        theme: "zyvya",
+        title: "ZYVYA Nectara - Soothing Lavender Body Wash",
+        meta: "200ml | Personal Care by Keltix",
+        waText: "Hello! I would like to order: ZYVYA Soothing Lavender Body Wash (LKR 1,650)",
+        benefitsTitle: "ප්‍රතිලාභ (Benefits)",
+        benefits: [
+            "ශාකමය (Herbal) අමුද්‍රව්‍ය සහ මෘදු පෙන (Mild Foaming Agents) අඩංගු වේ.",
+            "සම හොඳින් පිරිසිදු කර අපිරිසිදු ද්‍රව්‍ය ඉවත් කිරීමට උපකාරී වේ.",
+            "අතිරික්ත තෙල් ඉවත් කර සම පිරිසිදුව තබා ගනී.",
+            "සමේ ස්වභාවික තෙතමනය රැක ගැනීමට උපකාරී වේ.",
+            "සම නිරෝගී, මෘදු හා සිනිඳු පෙනුමක් ලබා දීමට උපකාරී වේ.",
+            "සමට තරුණ හා ප්‍රබෝධමත් පෙනුමක් ලබා දීමට උපකාරී වේ."
+        ],
+        usageTitle: "භාවිතා කරන ආකාරය",
+        steps: [
+            "අත්ලට අවශ්‍ය ප්‍රමාණයක් ලබා ගන්න.",
+            "තෙත් සම මත යොදන්න.",
+            "වැඩි පෙනක් අවශ්‍ය නම් බාත් ස්පොන්ජ් එකකට යොදා භාවිතා කරන්න.",
+            "හොඳින් ශරීරය පුරා සම්බාහනය කර පිරිසිදු ජලයෙන් සෝදා හරින්න."
+        ],
+        ingredientsTitle: "අඩංගු ද්‍රව්‍ය",
+        ingredients: "Aqua, Aloe Vera (Aloe Vera L.), Buriti, Sandalwood (Santalum album L.), Lavender (Lavandula Spica L.), Glycerin, Sodium Cocoyl Isethionate, Sodium Lauroyl Sarcosinate, Cocamidopropyl Betaine, Allantoin, Sodium PCA, Sodium Benzoate, Phenoxyethanol, Fragrance, EDTA, CI 15985, CI 16255",
+        note: "Personal Care by Keltix • Natural Ingredients • Paraben Free • Cruelty Free."
+    },
+
+    /* ================= VELORA HERITAGE ================= */
+    "green-tea": {
+        theme: "velora",
+        title: "VELORA Heritage - Natural Green Tea",
+        meta: "Net Weight: 250g | 100% Organic Pure Ceylon Green Tea",
+        waText: "Hello! I would like to know more / order: VELORA Natural Green Tea",
+        description: "The caffeine present in green tea acts as a natural stimulant that aids fat burning and improves exercise performance. Rich in catechins (antioxidants), it helps boost metabolism and supports healthy weight management. Drinking 3 to 5 cups per day is optimal to reap maximum health benefits. Best enjoyed as a light brew without milk and sugar.",
+        ingredients: "Pure Ceylon Green Tea (100% Organic)",
+        preparationTitle: "How to Make a Brilliant Cup of Green Tea",
+        steps: [
+            "Place 1 tablespoon of green tea leaves into a cup.",
+            "Pour heated water at 70°C – 80°C into the cup.",
+            "Allow it to infuse for 2 minutes.",
+            "Strain if needed and enjoy."
+        ]
+    },
+    "ingini": {
+        theme: "velora",
+        title: "VELORA Heritage - Clearing Nut (Ingini) Brew",
+        meta: "Net Weight: 250g | Inginee Power Drink",
+        waText: "Hello! I would like to know more / order: VELORA Clearing Nut Ingini Brew",
+        description: "Designed to boost your wellness naturally using traditional Clearing Nut seeds. Contains no artificial flavors, colorings, or preservatives. Store away from direct heat or sunlight.",
+        benefits: [
+            "Detoxification: Supports liver health and body cleansing.",
+            "Digestive Aid: Promotes a healthy gut.",
+            "Rich in Antioxidants: Reduces oxidative stress.",
+            "Hydration: Boosts energy and vitality.",
+            "Immune Support: Enhances overall immunity."
+        ],
+        ingredients: "Clearing Nut Seeds (Strychnos Potatorum), Coffee, Milk",
+        preparationTitle: "How to Make a Brilliant Cup of Inginee Power Drink",
+        steps: [
+            "Add 2 tablespoons of Inginee Power Drink to 1 cup of boiled water.",
+            "Stir well.",
+            "Add sugar if needed.",
+            "Enjoy warm."
+        ],
+        nutritionMeta: "Nutrition Facts per 100g",
+        nutritionHeaders: ["Nutrient", "Per 100g"],
+        nutritionRows: [
+            ["Energy", "326 Cal"],
+            ["Total Fat", "11%"],
+            ["Saturated Fat", "0.1%"],
+            ["Total Carbohydrates", "23%"],
+            ["Sugar", "20%"],
+            ["Protein", "11%"],
+            ["Sodium", "0.4 mg"],
+            ["Vitamin A", "840 IU"],
+            ["Vitamin C", "85.3 mg"],
+            ["Calcium", "381.3 mg"],
+            ["Phosphorus", "285.7 mg"],
+            ["Magnesium", "41.28 mg"],
+            ["Potassium", "444.8 mg"]
+        ]
+    },
+    "ganorish": {
+        theme: "velora",
+        title: "VELORA Heritage - Ganorish Wellness Brew",
+        meta: "Net Weight: 250g | Ganorish Cafe 3-in-1 Ganoderma Coffee",
+        waText: "Hello! I would like to know more / order: VELORA Ganorish Wellness Brew",
+        description: "Ganorish Cafe 3-in-1 Ganoderma Coffee is crafted from Premium Ganoderma (Reishi Mushroom) Extract and selected premium coffee, combining rich coffee flavor with daily wellness support.",
+        benefits: [
+            "Enhanced immunity",
+            "Lower cholesterol support",
+            "Anti-aging antioxidant support",
+            "Helps reduce inflammation",
+            "Relieves stress & combats tiredness"
+        ],
+        ingredients: "Ganoderma, Skim Milk, Cocoa, Sugar",
+        preparationTitle: "How to Make a Brilliant Cup of Ganorish Cafe",
+        steps: [
+            "Add 2 tablespoons of Ganorish Cafe to 1 cup of boiled water.",
+            "Stir well.",
+            "Add extra sugar if needed.",
+            "Enjoy."
+        ],
+        nutritionMeta: "Nutrition Facts per 100g (By Ingredient Component)",
+        nutritionHeaders: ["Nutrient", "Ganoderma", "Skim Milk", "Cocoa Powder", "Sugar"],
+        nutritionRows: [
+            ["Calories", "220 kcal", "34 kcal", "228 kcal", "387 kcal"],
+            ["Protein", "10g", "3.4g", "19.6g", "0g"],
+            ["Fat", "2g", "0.1g", "13.7g", "0g"],
+            ["Carbohydrates", "25g", "5g", "57.9g", "100g"],
+            ["Fiber", "10g", "0g", "37g", "0g"],
+            ["Sugars", "5g", "0g", "1.8g", "100g"]
+        ]
+    },
+    "suwadel": {
+        theme: "velora",
+        title: "VELORA Heritage - Suwadel Porridge",
+        meta: "Net Weight: 100g | Servings per package: 10 (Serving size: 20g)",
+        waText: "Hello! I would like to know more / order: VELORA Suwadel Porridge",
+        description: "Prepared with traditional Suwadel rice grown in the paddy fields of Sri Lanka. Cultivated during the rainy season and naturally nourished by tropical sunshine and fertile earth, Suwadel rice is a treasured heirloom grain offering a warm, wholesome, and naturally comforting porridge.",
+        ingredients: "Suwadel, Asuda, Pachchaperumal Rice",
+        preparationTitle: "How to Cook",
+        steps: [
+            "Add 2 tablespoons of porridge mixture to 2 cups of water.",
+            "Stir continuously while cooking until the mixture thickens.",
+            "Add 1 more cup of coconut milk or fresh milk and simmer briefly.",
+            "Add salt as per taste and serve warm."
+        ],
+        nutritionMeta: "Servings per package: 10 | Serving size: 20g",
+        nutritionHeaders: ["Nutrient", "Per Serving (20g)", "Per 100g"],
+        nutritionRows: [
+            ["Energy", "284.6 kJ", "1423 kJ"],
+            ["Protein", "1.7g", "8g"],
+            ["Fat, Total", "0.5g", "2.5g"],
+            ["Saturated Fat", "0g", "0g"],
+            ["Carbohydrate, Total", "14g", "70g"],
+            ["Sugars", "0.2g", "1g"],
+            ["Sodium", "1.1 mg", "5.5 mg"]
+        ]
+    },
+    "golden-corn": {
+        theme: "velora",
+        title: "VELORA Heritage - Golden Corn Porridge",
+        meta: "Net Weight: 100g | Servings per package: 10 (Serving size: 20g)",
+        waText: "Hello! I would like to know more / order: VELORA Golden Corn Porridge",
+        description: "Crafted with golden corn carefully grown in the sun-kissed farmlands of Sri Lanka and blended with traditional heirloom rice varieties. Ripened under bright tropical sunshine, each harvest brings natural sweetness and wholesome nourishment.",
+        ingredients: "Corn, Suwandal and Mavee Rice",
+        preparationTitle: "How to Cook",
+        steps: [
+            "Add 2 tablespoons of porridge mixture to 2 cups of water.",
+            "Stir continuously while cooking until the mixture thickens.",
+            "Add 1 more cup of coconut milk or fresh milk and simmer briefly.",
+            "Add salt as per taste and serve warm."
+        ],
+        nutritionMeta: "Servings per package: 10 | Serving size: 20g",
+        nutritionHeaders: ["Nutrient", "Per Serving (20g)", "Per 100g"],
+        nutritionRows: [
+            ["Energy", "217.5 kJ", "1087 kJ"],
+            ["Protein", "2.5g", "12.5g"],
+            ["Fat, Total", "0.5g", "2.5g"],
+            ["Saturated Fat", "0g", "0g"],
+            ["Carbohydrate, Total", "11.1g", "55.5g"],
+            ["Sugars", "0.6g", "3g"],
+            ["Sodium", "35 mg", "175 mg"]
+        ]
+    },
+    "horse-gram": {
+        theme: "velora",
+        title: "VELORA Heritage - Horse Gram Porridge",
+        meta: "Net Weight: 100g | Servings per package: 10 (Serving size: 20g)",
+        waText: "Hello! I would like to know more / order: VELORA Horse Gram Porridge",
+        description: "Made with precious Horse Gram (Kollu) harvested from the ancient herbal lands of Uva Wellassa in Sri Lanka. Treasured since the time of ancient kings for its rich nourishment and strength-giving properties, blended with traditional Sri Lankan heirloom rice.",
+        ingredients: "Kollu (Horse Gram), Suwadel, Asuda, Kuruluthuda Rice",
+        preparationTitle: "How to Cook",
+        steps: [
+            "Add 2 tablespoons of porridge mixture to 2 cups of water.",
+            "Stir continuously while cooking until the mixture thickens.",
+            "Add 1 more cup of coconut milk or fresh milk and simmer briefly.",
+            "Add salt as per taste and serve warm."
+        ],
+        nutritionMeta: "Servings per package: 10 | Serving size: 20g",
+        nutritionHeaders: ["Nutrient", "Per Serving (20g)", "Per 100g"],
+        nutritionRows: [
+            ["Energy", "298 kJ", "1491 kJ"],
+            ["Protein", "2.32g", "11.6g"],
+            ["Fat, Total", "0.46g", "2.3g"],
+            ["Saturated Fat", "0g", "0g"],
+            ["Carbohydrate, Total", "14.2g", "71.02g"],
+            ["Sugars", "0.5g", "2.47g"],
+            ["Sodium", "0.6 mg", "2.9 mg"]
+        ]
+    },
+    "heenati": {
+        theme: "velora",
+        title: "VELORA Heritage - Heenati Porridge",
+        meta: "Net Weight: 100g | Servings per package: 10 (Serving size: 20g)",
+        waText: "Hello! I would like to know more / order: VELORA Heenati Porridge",
+        description: "Prepared with traditional Heenati rice varieties grown in Sri Lankan paddy fields. Enriched by tropical sunshine and fertile lands, Heenati rice has long been treasured for its nourishing goodness—loved through generations, especially for children and their growing strength.",
+        ingredients: "Veda Heenati, Black Heenati, White Heenati Rice",
+        preparationTitle: "How to Cook",
+        steps: [
+            "Add 2 tablespoons of porridge mixture to 2 cups of water.",
+            "Stir continuously while cooking until the mixture thickens.",
+            "Add 1 more cup of coconut milk or fresh milk and simmer briefly.",
+            "Add salt as per taste and serve warm."
+        ],
+        nutritionMeta: "Servings per package: 10 | Serving size: 20g",
+        nutritionHeaders: ["Nutrient", "Per Serving (20g)", "Per 100g"],
+        nutritionRows: [
+            ["Energy", "274.6 kJ", "1373 kJ"],
+            ["Protein", "1.6g", "8g"],
+            ["Fat, Total", "0.5g", "2.5g"],
+            ["Saturated Fat", "0g", "0g"],
+            ["Carbohydrate, Total", "13.1g", "65.5g"],
+            ["Sugars", "0.2g", "1g"],
+            ["Sodium", "1.4 mg", "7 mg"]
+        ]
+    }
+};
+
+function openProductModal(key) {
+    const item = PRODUCT_DETAILS[key];
+    if (!item) return;
+
+    const headerEl = document.getElementById("modalHeader");
+    headerEl.classList.toggle("zyvya-header", item.theme === "zyvya");
+
+    document.getElementById("modalProductTitle").textContent = item.title;
+    document.getElementById("modalProductMeta").textContent = item.meta;
+    document.getElementById("modalWhatsAppBtn").href =
+        "https://wa.me/94741302643?text=" + encodeURIComponent(item.waText);
+
+    const sectionClass = item.theme === "zyvya" ? "modal-section zyvya-section" : "modal-section";
+    let html = "";
+
+    if (item.description) {
+        html += `
+            <div class="${sectionClass}">
+                <h4>About This Product</h4>
+                <p>${item.description}</p>
+            </div>
+        `;
+    }
+
+    if (item.benefits && item.benefits.length) {
+        html += `
+            <div class="${sectionClass}">
+                <h4>${item.benefitsTitle || "Key Benefits"}</h4>
+                <ul class="modal-benefits">
+                    ${item.benefits.map(b => `<li>${b}</li>`).join("")}
+                </ul>
+            </div>
+        `;
+    }
+
+    if (item.steps && item.steps.length) {
+        html += `
+            <div class="${sectionClass}">
+                <h4>${item.usageTitle || item.preparationTitle || "How to Use"}</h4>
+                <ol class="modal-steps">
+                    ${item.steps.map(s => `<li>${s}</li>`).join("")}
+                </ol>
+            </div>
+        `;
+    }
+
+    if (item.ingredients) {
+        html += `
+            <div class="${sectionClass}">
+                <h4>${item.ingredientsTitle || "Ingredients"}</h4>
+                <p><strong>${item.ingredients}</strong></p>
+            </div>
+        `;
+    }
+
+    if (item.nutritionRows && item.nutritionRows.length) {
+        html += `
+            <div class="${sectionClass}">
+                <h4>Nutrition Information</h4>
+                <div class="nutrition-meta">${item.nutritionMeta}</div>
+                <table class="nutrition-table">
+                    <thead>
+                        <tr>${item.nutritionHeaders.map(h => `<th>${h}</th>`).join("")}</tr>
+                    </thead>
+                    <tbody>
+                        ${item.nutritionRows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    if (item.note) {
+        html += `<div class="modal-note">${item.note}</div>`;
+    } else {
+        html += `
+            <div class="modal-note">
+                Food and Nutrition By Keltix • Distributed and Marketed by <strong>KELTIX (PVT) LTD</strong>, 454/3, First Floor, Makumbura, Pannipitiya, Colombo 10230, Sri Lanka.
+            </div>
+        `;
+    }
+
+    document.getElementById("modalProductBody").innerHTML = html;
+    document.getElementById("productModalBackdrop").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeProductModal() {
+    document.getElementById("productModalBackdrop").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+document.getElementById("productModalBackdrop").addEventListener("click", function (e) {
+    if (e.target === this) closeProductModal();
+});
+
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeProductModal();
+});
+
 document.addEventListener("DOMContentLoaded", function () {
     const extensions = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG"];
     const imgs = document.querySelectorAll("img");
@@ -544,7 +1285,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const currentSrc = img.getAttribute("src");
         if (!currentSrc) return;
 
-        // File extension එක ඉවත් කර මූලික නම ගැනීම (උදා: images/golden-corn)
         const basePath = currentSrc.replace(/\.(jpg|jpeg|png|webp|gif)$/i, "");
         let index = 0;
 
@@ -553,7 +1293,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const nextSrc = basePath + extensions[index];
             index++;
 
-            const tester = new Image();
+    const tester = new Image();
             tester.onload = function () {
                 img.src = nextSrc;
                 img.style.display = "";
@@ -562,7 +1302,6 @@ document.addEventListener("DOMContentLoaded", function () {
             tester.src = nextSrc;
         }
 
-        // දැනට තියෙන src එක වැඩ නැත්නම් වෙනත් extensions උත්සාහ කරයි
         const checkImg = new Image();
         checkImg.onerror = tryNext;
         checkImg.src = currentSrc;
@@ -632,7 +1371,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const marginX = Math.min(140, vw * 0.14);
         const marginY = Math.min(120, vh * 0.14);
 
-        // Path across the whole website as user scrolls + gentle organic figure-eight
         const waveX = Math.sin(t * 0.85 + progress * Math.PI * 2.5) * (vw * 0.28);
         const waveY = Math.cos(t * 1.25 + progress * Math.PI * 3.0) * (vh * 0.14);
 
@@ -644,7 +1382,6 @@ document.addEventListener("DOMContentLoaded", function () {
         targetX = Math.max(marginX, Math.min(vw - marginX, baseTargetX));
         targetY = Math.max(marginY, Math.min(vh - marginY, baseTargetY));
 
-        // Gently curve toward pointer when moved recently
         if (pointerX !== null && now - lastPointerMove < 1400) {
             const offsetAngle = t * 1.6;
             const orbitX = pointerX + Math.cos(offsetAngle) * 85;
@@ -661,7 +1398,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const vy = y - prevY;
         const speed = Math.hypot(vx, vy);
 
-        // Bank / tilt in 3D based on flight direction
         const rollZ = Math.max(-28, Math.min(28, vx * 2.2));
         const pitchX = Math.max(-22, Math.min(24, -vy * 2.4 + Math.sin(t * 2.2) * 8));
         const yawY = Math.max(-24, Math.min(24, vx * 1.8));
@@ -700,4 +1436,4 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
-</html>
+</html>        
