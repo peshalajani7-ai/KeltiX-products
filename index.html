@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keltix Pvt Ltd | KELTIX (PVT) LTD - ZYVYA & VELORA Product Catalog</title>
+    <meta name="description" content="Official product catalog of Keltix Pvt Ltd (KELTIX (PVT) LTD). Explore ZYVYA Nectara natural care range and VELORA Heritage herbal teas and porridges.">
+    <meta name="keywords" content="Keltix Pvt Ltd, KELTIX PVT LTD, Keltix Sri Lanka, ZYVYA Nectara, VELORA Heritage, natural care, herbal teas">
+    <meta property="og:title" content="Keltix Pvt Ltd - Product Catalog">
+    <meta property="og:description" content="Natural Care & Heritage Wellness Products by Keltix Pvt Ltd.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KELTIX (PVT) LTD - Product Catalog</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 3D HD Flying Butterfly Overlay */
+        #butterfly-3d-stage {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        .butterfly-3d-actor {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 112px;
+            height: 88px;
+            transform-style: preserve-3d;
+            will-change: transform;
+            filter: drop-shadow(0 12px 18px rgba(180, 134, 24, 0.35))
+                    drop-shadow(0 0 12px rgba(255, 215, 90, 0.45));
+            cursor: pointer;
+            pointer-events: auto;
+            transition: filter 0.25s ease;
+        }
+
+        .butterfly-3d-actor:hover {
+            filter: drop-shadow(0 14px 22px rgba(212, 175, 55, 0.55))
+                    drop-shadow(0 0 18px rgba(255, 224, 120, 0.75));
+        }
+
+        .butterfly-3d-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+            transform-style: preserve-3d;
+        }
+
+        .wing-left {
+            transform-origin: 50px 44px;
+            transform-box: fill-box;
+            animation: flapLeft3D var(--flap-speed, 0.42s) ease-in-out infinite alternate;
+        }
+
+        .wing-right {
+            transform-origin: 50px 44px;
+            transform-box: fill-box;
+            animation: flapRight3D var(--flap-speed, 0.42s) ease-in-out infinite alternate;
+        }
+
+        @keyframes flapLeft3D {
+            0% {
+                transform: rotateY(12deg) rotateZ(-6deg) scaleX(0.96);
+            }
+            50% {
+                transform: rotateY(54deg) rotateZ(4deg) scaleX(0.56);
+            }
+            100% {
+                transform: rotateY(-24deg) rotateZ(-10deg) scaleX(1.04);
+            }
+        }
+
+        @keyframes flapRight3D {
+            0% {
+                transform: rotateY(-12deg) rotateZ(6deg) scaleX(0.96);
+            }
+            50% {
+                transform: rotateY(-54deg) rotateZ(-4deg) scaleX(0.56);
+            }
+            100% {
+                transform: rotateY(24deg) rotateZ(10deg) scaleX(1.04);
+            }
+        }
+
+        .butterfly-sparkle {
+            position: fixed;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            background: radial-gradient(circle, #fff8cc 0%, #f5c84c 45%, rgba(212, 175, 55, 0) 75%);
+            box-shadow: 0 0 8px rgba(255, 216, 92, 0.85);
+            animation: sparkleFade 0.85s ease-out forwards;
+        }
+
+        @keyframes sparkleFade {
+            0% {
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -75%) scale(1.65);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .butterfly-3d-actor {
+                width: 84px;
+                height: 66px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .wing-left, .wing-right, .butterfly-sparkle {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D HD Flying Butterfly Stage -->
+    <div id="butterfly-3d-stage" aria-hidden="true">
+        <div id="butterfly-3d" class="butterfly-3d-actor" title="Click me!">
+            <svg class="butterfly-3d-svg" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- HD Golden & Warm Amber Wing Gradients -->
+                    <radialGradient id="hdForewingGrad" cx="35%" cy="35%" r="70%">
+                        <stop offset="0%" stop-color="#fff4b8" />
+                        <stop offset="32%" stop-color="#f3c64f" />
+                        <stop offset="72%" stop-color="#c9931e" />
+                        <stop offset="100%" stop-color="#6e4709" />
+                    </radialGradient>
+
+                    <radialGradient id="hdHindwingGrad" cx="40%" cy="35%" r="70%">
+                        <stop offset="0%" stop-color="#ffe999" />
+                        <stop offset="45%" stop-color="#dfaa2c" />
+                        <stop offset="85%" stop-color="#966412" />
+                        <stop offset="100%" stop-color="#4e3005" />
+                    </radialGradient>
+
+                    <linearGradient id="hdBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#5c3808" />
+                        <stop offset="50%" stop-color="#2b1803" />
+                        <stop offset="100%" stop-color="#7c5012" />
+                    </linearGradient>
+
+                    <linearGradient id="hdWingRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fff8d6" />
+                        <stop offset="50%" stop-color="#f7cf5c" />
+                        <stop offset="100%" stop-color="#b88418" />
+                    </linearGradient>
+
+                    <filter id="wingGlow" x="-25%" y="-25%" width="150%" height="150%">
+                        <feGaussianBlur stdDeviation="1.4" result="blur" />
+                        <feMerge>
+                            <feMergeNode in="blur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Left Wings -->
+                <g class="wing-left" filter="url(#wingGlow)">
+                    <!-- Forewing Left -->
+                    <path d="M 48 41 C 32 10, 5 11, 8 36 C 10 49, 32 49, 48 43 Z"
+                          fill="url(#hdForewingGrad)" stroke="url(#hdWingRim)" stroke-width="1.8" />
+                    <!-- Hindwing Left -->
+                    <path d="M 48 44 C 28 46, 14 62, 24 74 C 34 83, 45 64, 48 47 Z"
+                          fill="url(#hdHindwingGrad)" stroke="url(#hdWingRim)" stroke-width="1.6" />
+                    <!-- Wing Veins & Pearl Spots -->
+                    <path d="M 46 41 C 33 24, 18 22, 13 33 M 45 42 C 31 35, 19 37, 14 41 M 46 46 C 34 56, 26 65, 26 71"
+                          fill="none" stroke="#fff3bd" stroke-width="0.9" opacity="0.75" />
+                    <circle cx="20" cy="24" r="2.4" fill="#fffbe0" opacity="0.9" />
+                    <circle cx="15" cy="33" r="1.6" fill="#fffbe0" opacity="0.8" />
+                    <circle cx="29" cy="68" r="2.1" fill="#fffbe0" opacity="0.85" />
+                </g>
+
+                <!-- Right Wings -->
+                <g class="wing-right" filter="url(#wingGlow)">
+                    <!-- Forewing Right -->
+                    <path d="M 52 41 C 68 10, 95 11, 92 36 C 90 49, 68 49, 52 43 Z"
+                          fill="url(#hdForewingGrad)" stroke="url(#hdWingRim)" stroke-width="1.8" />
+                    <!-- Hindwing Right -->
+                    <path d="M 52 44 C 72 46, 86 62, 76 74 C 66 83, 55 64, 52 47 Z"
+                          fill="url(#hdHindwingGrad)" stroke="url(#hdWingRim)" stroke-width="1.6" />
+                    <!-- Wing Veins & Pearl Spots -->
+                    <path d="M 54 41 C 67 24, 82 22, 87 33 M 55 42 C 69 35, 81 37, 86 41 M 54 46 C 66 56, 74 65, 74 71"
+                          fill="none" stroke="#fff3bd" stroke-width="0.9" opacity="0.75" />
+                    <circle cx="80" cy="24" r="2.4" fill="#fffbe0" opacity="0.9" />
+                    <circle cx="85" cy="33" r="1.6" fill="#fffbe0" opacity="0.8" />
+                    <circle cx="71" cy="68" r="2.1" fill="#fffbe0" opacity="0.85" />
+                </g>
+
+                <!-- 3D Thorax & Abdomen -->
+                <ellipse cx="50" cy="44" rx="3.4" ry="15" fill="url(#hdBodyGrad)" stroke="#f6cf5c" stroke-width="0.9" />
+                <circle cx="50" cy="27" r="3.2" fill="url(#hdBodyGrad)" stroke="#f6cf5c" stroke-width="0.9" />
+
+                <!-- Graceful Antennae -->
+                <path d="M 48.5 25 C 43 13, 35 10, 31 12" fill="none" stroke="#f7cf5c" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M 51.5 25 C 57 13, 65 10, 69 12" fill="none" stroke="#f7cf5c" stroke-width="1.5" stroke-linecap="round" />
+                <circle cx="31" cy="12" r="1.8" fill="#fff5c0" />
+                <circle cx="69" cy="12" r="1.8" fill="#fff5c0" />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Header Section: රන්වන් සමනලයෙක් සහ ශාක පත්‍ර සහිත Header එක -->
+    <header>
+        <div class="header-row">
+            <!-- වම් පැත්තේ රන්වන් ශාක අත්ත (SVG) -->
+            <svg class="botanical-accent float-slow" viewBox="0 0 100 100" width="68" height="68" aria-hidden="true">
+                <path d="M 18 82 C 20 45, 48 20, 84 18 C 82 54, 56 80, 18 82 Z" fill="none" stroke="#d4af37" stroke-width="2.5" />
+                <path d="M 18 82 Q 50 50 82 20" fill="none" stroke="#d4af37" stroke-width="2" />
+                <path d="M 38 62 L 34 46 M 52 48 L 48 32 M 44 56 L 60 60 M 58 42 L 72 46" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+
+            <div class="header-center">
+                <!-- Title එකට උඩින් පියාඹන රන්වන් සමනලයා (SVG) -->
+                <svg class="butterfly-icon" viewBox="0 0 100 70" width="54" height="38" aria-hidden="true">
+                    <!-- Left Wings -->
+                    <path d="M 48 36 C 25 10, 6 16, 14 38 C 18 46, 36 44, 48 38 Z" fill="rgba(212,175,55,0.25)" stroke="#e5c158" stroke-width="2"/>
+                    <path d="M 48 39 C 30 44, 20 58, 32 62 C 42 64, 47 50, 48 41 Z" fill="rgba(212,175,55,0.2)" stroke="#e5c158" stroke-width="2"/>
+                    <!-- Right Wings -->
+                    <path d="M 52 36 C 75 10, 94 16, 86 38 C 82 46, 64 44, 52 38 Z" fill="rgba(212,175,55,0.25)" stroke="#e5c158" stroke-width="2"/>
+                    <path d="M 52 39 C 70 44, 80 58, 68 62 C 58 64, 53 50, 52 41 Z" fill="rgba(212,175,55,0.2)" stroke="#e5c158" stroke-width="2"/>
+                    <!-- Body & Antennae -->
+                    <line x1="50" y1="26" x2="50" y2="54" stroke="#e5c158" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M 49 26 Q 43 16 38 15 M 51 26 Q 57 16 62 15" fill="none" stroke="#e5c158" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+
+                <h1>Our Exclusive Brands</h1>
+                <p>Natural Care & Heritage Wellness Products</p>
+                <div class="brand-nav">
+                    <a href="#zyvya">ZYVYA Nectara Range</a>
+                    <a href="#velora">VELORA Heritage</a>
+                </div>
+            </div>
+
+            <!-- දකුණු පැත්තේ රන්වන් ශාක අත්ත (SVG) -->
+            <svg class="botanical-accent float-slow-delay" viewBox="0 0 100 100" width="68" height="68" aria-hidden="true">
+                <path d="M 82 82 C 80 45, 52 20, 16 18 C 18 54, 44 80, 82 82 Z" fill="none" stroke="#d4af37" stroke-width="2.5" />
+                <path d="M 82 82 Q 50 50 18 20" fill="none" stroke="#d4af37" stroke-width="2" />
+                <path d="M 62 62 L 66 46 M 48 48 L 52 32 M 56 56 L 40 60 M 42 42 L 28 46" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+        </div>
+    </header>
+
+    <!-- BRAND 1: ZYVYA NECTARA RANGE (මල් තේමාව සමඟ) -->
+    <section id="zyvya" class="brand-section zyvya-theme">
+        <!-- පසුබිමේ කෙළවරේ ලස්සන මල් සැරසිල්ල (SVG) -->
+        <svg class="corner-decor top-right-decor" viewBox="0 0 120 120" width="110" height="110" aria-hidden="true">
+            <g fill="#e899ab" opacity="0.35">
+                <ellipse cx="60" cy="30" rx="14" ry="26" />
+                <ellipse cx="60" cy="90" rx="14" ry="26" />
+                <ellipse cx="30" cy="60" rx="26" ry="14" />
+                <ellipse cx="90" cy="60" rx="26" ry="14" />
+                <ellipse cx="39" cy="39" rx="14" ry="24" transform="rotate(-45 39 39)" />
+                <ellipse cx="81" cy="81" rx="14" ry="24" transform="rotate(-45 81 81)" />
+                <ellipse cx="81" cy="39" rx="14" ry="24" transform="rotate(45 81 39)" />
+                <ellipse cx="39" cy="81" rx="14" ry="24" transform="rotate(45 39 81)" />
+            </g>
+            <circle cx="60" cy="60" r="12" fill="#d4af37" opacity="0.55" />
+        </svg>
+
+        <div class="brand-header">
+            <!-- Zyvya logo.jpg -->
+            <img src="images/Zyvya logo.JPG" alt="ZYVYA Logo" class="brand-logo" onerror="this.style.display='none'">
+
+            <div class="title-with-flower">
+                <!-- වම් පැත්තේ නෙළුම්/රෝස මල (SVG) -->
+                <svg viewBox="0 0 80 60" width="44" height="34" aria-hidden="true">
+                    <path d="M40 10 C32 25, 32 42, 40 50 C48 42, 48 25, 40 10 Z" fill="#d97b93"/>
+                    <path d="M40 50 C25 45, 16 32, 22 18 C32 24, 37 36, 40 50 Z" fill="#e89cb0"/>
+                    <path d="M40 50 C55 45, 64 32, 58 18 C48 24, 43 36, 40 50 Z" fill="#e89cb0"/>
+                    <path d="M40 50 C18 50, 8 40, 10 28 C22 32, 32 40, 40 50 Z" fill="#f2bac8"/>
+                    <path d="M40 50 C62 50, 72 40, 70 28 C58 32, 48 40, 40 50 Z" fill="#f2bac8"/>
+                </svg>
+
+                <h2>ZYVYA - NECTARA RANGE</h2>
+
+                <!-- දකුණු පැත්තේ නෙළුම්/රෝස මල (SVG) -->
+                <svg viewBox="0 0 80 60" width="44" height="34" aria-hidden="true">
+                    <path d="M40 10 C32 25, 32 42, 40 50 C48 42, 48 25, 40 10 Z" fill="#d97b93"/>
+                    <path d="M40 50 C25 45, 16 32, 22 18 C32 24, 37 36, 40 50 Z" fill="#e89cb0"/>
+                    <path d="M40 50 C55 45, 64 32, 58 18 C48 24, 43 36, 40 50 Z" fill="#e89cb0"/>
+                    <path d="M40 50 C18 50, 8 40, 10 28 C22 32, 32 40, 40 50 Z" fill="#f2bac8"/>
+                    <path d="M40 50 C62 50, 72 40, 70 28 C58 32, 48 40, 40 50 Z" fill="#f2bac8"/>
+                </svg>
+            </div>
+            <p class="tagline">Nourish. Glow. Naturally You.</p>
+        </div>
+
+        <div class="product-grid">
+            <!-- hair oil.PNG -->
+            <div class="product-card">
+                <img src="images/product/hair oil.PNG" alt="Vitalizing Hair Oil">
+                <h3>Nectara Vitalizing Hair Oil</h3>
+                <p class="size">100ml</p>
+                <p class="price">LKR 2,150</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Vitalizing%20Hair%20Oil%20(LKR%202,150)" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- shampooo.PNG -->
+            <div class="product-card">
+                <img src="images/product/shampooo.PNG" alt="Strength & Shine Shampoo">
+                <h3>Nectara Strength & Shine Shampoo</h3>
+                <p class="size">200ml</p>
+                <p class="price">LKR 1,200</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Strength%20%26%20Shine%20Shampoo%20(LKR%201,200)" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- conditioner.PNG -->
+            <div class="product-card">
+                <img src="images/product/conditioner.PNG" alt="Silk-Finish Conditioner">
+                <h3>Nectara Silk-Finish Conditioner</h3>
+                <p class="size">200ml</p>
+                <p class="price">LKR 1,300</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Silk-Finish%20Conditioner%20(LKR%201,300)" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- alovera gel.PNG -->
+            <div class="product-card">
+                <img src="images/product/alovera gel.PNG" alt="Aloe Vera Soothing Gel">
+                <h3>Nectara Pure Soothing Gel (Aloe)</h3>
+                <p class="size">250ml</p>
+                <p class="price">LKR 1,500</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Nectara%20Pure%20Soothing%20Gel%20(LKR%201,500)" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- night cream.PNG -->
+            <div class="product-card">
+                <img src="images/product/night cream.PNG" alt="Gluta-Saffron Night Cream">
+                <h3>Gluta-Saffron Radiant Night Cream</h3>
+                <p class="size">50g</p>
+                <p class="price">LKR 3,200</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Gluta-Saffron%20Night%20Cream%20(LKR%203,200)" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- sun protection.PNG -->
+            <div class="product-card">
+                <img src="images/product/sun protection.PNG" alt="Saffron-Shield Sun Protection">
+                <h3>Saffron-Shield Sun Protection SPF 50</h3>
+                <p class="size">100ml</p>
+                <p class="price">LKR 4,200</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Saffron-Shield%20SPF%2050%20(LKR%204,200)" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- body milk.PNG -->
+            <div class="product-card">
+                <img src="images/product/body milk.PNG" alt="Venivel & Turmeric Body Milk">
+                <h3>Venivel & Turmeric Glow Body Milk</h3>
+                <p class="size">200ml</p>
+                <p class="price">LKR 1,750</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Venivel%20%26%20Turmeric%20Body%20Milk%20(LKR%201,750)" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- face wash.PNG -->
+            <div class="product-card">
+                <img src="images/product/face wash.PNG" alt="Petal Soft Rose Face Wash">
+                <h3>Nectara Petal Soft Rose Face Wash</h3>
+                <p class="size">100ml</p>
+                <p class="price">LKR 1,050</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Petal%20Soft%20Rose%20Face%20Wash%20(LKR%201,050)" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- body wash.PNG -->
+            <div class="product-card">
+                <img src="images/product/body wash.PNG" alt="Soothing Lavender Body Wash">
+                <h3>Nectara Soothing Lavender Body Wash</h3>
+                <p class="size">200ml</p>
+                <p class="price">LKR 1,650</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20order:%20ZYVYA%20Soothing%20Lavender%20Body%20Wash%20(LKR%201,650)" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND 2: VELORA HERITAGE (ඖෂධීය ශාක සහ තේ කොළ තේමාව සමඟ) -->
+    <section id="velora" class="brand-section velora-theme">
+        <!-- පසුබිමේ කෙළවරේ ඖෂධීය ශාක අත්ත (SVG) -->
+        <svg class="corner-decor top-right-decor" viewBox="0 0 120 120" width="115" height="115" aria-hidden="true">
+            <g stroke="#2d6a4f" fill="#40916c" opacity="0.28">
+                <path d="M 20 100 Q 60 60 100 20" fill="none" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 42 78 C 25 70, 22 52, 42 56 C 46 64, 45 72, 42 78 Z"/>
+                <path d="M 60 60 C 42 52, 40 34, 60 38 C 64 46, 63 54, 60 60 Z"/>
+                <path d="M 78 42 C 62 34, 60 18, 78 22 C 82 29, 81 36, 78 42 Z"/>
+                <path d="M 48 72 C 56 88, 74 90, 70 72 C 62 68, 54 69, 48 72 Z"/>
+                <path d="M 66 54 C 74 70, 92 72, 88 54 C 80 50, 72 51, 66 54 Z"/>
+            </g>
+        </svg>
+
+        <div class="brand-header">
+            <!-- Velora logo.jpeg -->
+            <img src="images/Velora logo.JPG" alt="VELORA Logo" class="brand-logo" onerror="this.style.display='none'">
+
+            <div class="title-with-flower">
+                <!-- වම් පැත්තේ ඖෂධීය තේ දළු (SVG) -->
+                <svg viewBox="0 0 70 60" width="42" height="34" aria-hidden="true">
+                    <path d="M35 52 Q35 28 35 12" stroke="#2d6a4f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M35 24 C24 12, 12 16, 18 28 C24 34, 31 30, 35 24 Z" fill="#40916c"/>
+                    <path d="M35 24 C46 12, 58 16, 52 28 C46 34, 39 30, 35 24 Z" fill="#52b788"/>
+                    <path d="M35 40 C22 32, 10 38, 16 48 C22 52, 30 46, 35 40 Z" fill="#2d6a4f"/>
+                    <path d="M35 40 C48 32, 60 38, 54 48 C48 52, 40 46, 35 40 Z" fill="#40916c"/>
+                </svg>
+
+                <h2>VELORA HERITAGE</h2>
+
+                <!-- දකුණු පැත්තේ ඖෂධීය තේ දළු (SVG) -->
+                <svg viewBox="0 0 70 60" width="42" height="34" aria-hidden="true">
+                    <path d="M35 52 Q35 28 35 12" stroke="#2d6a4f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path d="M35 24 C24 12, 12 16, 18 28 C24 34, 31 30, 35 24 Z" fill="#40916c"/>
+                    <path d="M35 24 C46 12, 58 16, 52 28 C46 34, 39 30, 35 24 Z" fill="#52b788"/>
+                    <path d="M35 40 C22 32, 10 38, 16 48 C22 52, 30 46, 35 40 Z" fill="#2d6a4f"/>
+                    <path d="M35 40 C48 32, 60 38, 54 48 C48 52, 40 46, 35 40 Z" fill="#40916c"/>
+                </svg>
+            </div>
+            <p class="tagline">Traditional Herbal Teas & Porridges</p>
+        </div>
+
+        <div class="product-grid">
+            <!-- green tea.jpeg -->
+            <div class="product-card">
+                <img src="images/product/green tea.jpeg" alt="Natural Green Tea">
+                <h3>Natural Green Tea</h3>
+                <p class="price">Inquire for Price</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Natural%20Green%20Tea" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- suwadal.jpeg -->
+            <div class="product-card">
+                <img src="images/product/suwadal.jpeg" alt="Suwadel Porridge">
+                <h3>Suwadel Porridge</h3>
+                <p class="price">Inquire for Price</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Suwadel%20Porridge" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- heenati.PNG -->
+            <div class="product-card">
+                <img src="images/product/heenati.PNG" alt="Heenati Porridge">
+                <h3>Heenati Porridge</h3>
+                <p class="price">Inquire for Price</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Heenati%20Porridge" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- horse gram.PNG -->
+            <div class="product-card">
+                <img src="images/product/horse gram.PNG" alt="Horse Gram Porridge">
+                <h3>Horse Gram Porridge</h3>
+                <p class="price">Inquire for Price</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Horse%20Gram%20Porridge" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- ingini brew.PNG -->
+            <div class="product-card">
+                <img src="images/product/ingini brew.PNG" alt="Clearing Nut Ingini Brew">
+                <h3>Clearing Nut (Ingini) Brew</h3>
+                <p class="price">Inquire for Price</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Clearing%20Nut%20Ingini%20Brew" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- welness brew.PNG -->
+            <div class="product-card">
+                <img src="images/product/welness brew.PNG" alt="Ganorish Wellness Brew">
+                <h3>Ganorish Wellness Brew</h3>
+                <p class="price">Inquire for Price</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Ganorish%20Wellness%20Brew" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+
+            <!-- GC porridge.PNG -->
+            <div class="product-card">
+                <img src="images/product/GC porridge.PNG" alt="Golden Corn Porridge">
+                <h3>Golden Corn Porridge</h3>
+                <p class="price">Inquire for Price</p>
+                <a href="https://wa.me/94741302643?text=Hello!%20I%20would%20like%20to%20know%20more%20/%20order:%20VELORA%20Golden%20Corn%20Porridge" target="_blank" class="wa-btn">
+                    Order via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/94741302643?text=Hello!%20I%20visited%20your%20website%20and%20want%20to%20inquire%20about%20your%20products." class="floating-wa" target="_blank">
+        💬 Chat on WhatsApp
+    </a>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-powered">
+            <span>Powered by</span>
+            <!-- company logo.jpeg -->
+            <img src="images/company logo.JPG" alt="KELTIX Logo" class="footer-logo" onerror="this.style.display='none'">
+        </div>
+        <p>© 2026 KELTIX (PVT) LTD. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const extensions = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG"];
+    const imgs = document.querySelectorAll("img");
+
+    imgs.forEach((img) => {
+        const currentSrc = img.getAttribute("src");
+        if (!currentSrc) return;
+
+        // File extension එක ඉවත් කර මූලික නම ගැනීම (උදා: images/golden-corn)
+        const basePath = currentSrc.replace(/\.(jpg|jpeg|png|webp|gif)$/i, "");
+        let index = 0;
+
+        function tryNext() {
+            if (index >= extensions.length) return;
+            const nextSrc = basePath + extensions[index];
+            index++;
+
+            const tester = new Image();
+            tester.onload = function () {
+                img.src = nextSrc;
+                img.style.display = "";
+            };
+            tester.onerror = tryNext;
+            tester.src = nextSrc;
+        }
+
+        // දැනට තියෙන src එක වැඩ නැත්නම් වෙනත් extensions උත්සාහ කරයි
+        const checkImg = new Image();
+        checkImg.onerror = tryNext;
+        checkImg.src = currentSrc;
+    });
+
+    // 3D HD Flying Butterfly Controller across entire page
+    const butterfly = document.getElementById("butterfly-3d");
+    if (!butterfly) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+
+    let x = vw * 0.72;
+    let y = vh * 0.22;
+    let targetX = x;
+    let targetY = y;
+
+    let prevX = x;
+    let prevY = y;
+    let lastSparkleTime = 0;
+    let boostTimer = 0;
+    let pointerX = null;
+    let pointerY = null;
+    let lastPointerMove = 0;
+
+    window.addEventListener("resize", () => {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+    });
+
+    window.addEventListener("pointermove", (e) => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        lastPointerMove = performance.now();
+    }, { passive: true });
+
+    butterfly.addEventListener("click", () => {
+        boostTimer = 1.4;
+        for (let i = 0; i < 12; i++) {
+            spawnSparkle(
+                x + butterfly.offsetWidth * 0.5 + (Math.random() - 0.5) * 36,
+                y + butterfly.offsetHeight * 0.5 + (Math.random() - 0.5) * 36
+            );
+        }
+    });
+
+    function spawnSparkle(sx, sy) {
+        const dot = document.createElement("span");
+        dot.className = "butterfly-sparkle";
+        dot.style.left = `${sx}px`;
+        dot.style.top = `${sy}px`;
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 860);
+    }
+
+    function getScrollProgress() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        return Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    }
+
+    function animate(now) {
+        const t = now * 0.001;
+        const progress = getScrollProgress();
+        const marginX = Math.min(140, vw * 0.14);
+        const marginY = Math.min(120, vh * 0.14);
+
+        // Path across the whole website as user scrolls + gentle organic figure-eight
+        const waveX = Math.sin(t * 0.85 + progress * Math.PI * 2.5) * (vw * 0.28);
+        const waveY = Math.cos(t * 1.25 + progress * Math.PI * 3.0) * (vh * 0.14);
+
+        const baseTargetX =
+            vw * (0.22 + 0.56 * (0.5 + 0.5 * Math.sin(progress * Math.PI * 2.2 + 0.6))) + waveX;
+        const baseTargetY =
+            vh * (0.18 + 0.62 * progress) + waveY;
+
+        targetX = Math.max(marginX, Math.min(vw - marginX, baseTargetX));
+        targetY = Math.max(marginY, Math.min(vh - marginY, baseTargetY));
+
+        // Gently curve toward pointer when moved recently
+        if (pointerX !== null && now - lastPointerMove < 1400) {
+            const offsetAngle = t * 1.6;
+            const orbitX = pointerX + Math.cos(offsetAngle) * 85;
+            const orbitY = pointerY + Math.sin(offsetAngle * 1.3) * 65 - 25;
+            targetX = targetX * 0.45 + Math.max(marginX, Math.min(vw - marginX, orbitX)) * 0.55;
+            targetY = targetY * 0.45 + Math.max(marginY, Math.min(vh - marginY, orbitY)) * 0.55;
+        }
+
+        const ease = boostTimer > 0 ? 0.085 : 0.042;
+        x += (targetX - x) * ease;
+        y += (targetY - y) * ease;
+
+        const vx = x - prevX;
+        const vy = y - prevY;
+        const speed = Math.hypot(vx, vy);
+
+        // Bank / tilt in 3D based on flight direction
+        const rollZ = Math.max(-28, Math.min(28, vx * 2.2));
+        const pitchX = Math.max(-22, Math.min(24, -vy * 2.4 + Math.sin(t * 2.2) * 8));
+        const yawY = Math.max(-24, Math.min(24, vx * 1.8));
+        const depthScale = 0.94 + 0.12 * Math.sin(t * 1.5 + progress * Math.PI * 2) + (boostTimer > 0 ? 0.1 : 0);
+
+        const flapSpeed = boostTimer > 0
+            ? "0.18s"
+            : `${Math.max(0.24, Math.min(0.48, 0.44 - speed * 0.012)).toFixed(2)}s`;
+        butterfly.style.setProperty("--flap-speed", flapSpeed);
+
+        butterfly.style.transform =
+            `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) ` +
+            `scale(${depthScale.toFixed(3)}) ` +
+            `rotateX(${pitchX.toFixed(1)}deg) ` +
+            `rotateY(${yawY.toFixed(1)}deg) ` +
+            `rotateZ(${rollZ.toFixed(1)}deg)`;
+
+        if (boostTimer > 0) {
+            boostTimer = Math.max(0, boostTimer - 0.016);
+        }
+
+        if ((speed > 1.2 || boostTimer > 0) && now - lastSparkleTime > 95) {
+            lastSparkleTime = now;
+            spawnSparkle(
+                x + butterfly.offsetWidth * 0.5 + (Math.random() - 0.5) * 18,
+                y + butterfly.offsetHeight * 0.55 + (Math.random() - 0.5) * 18
+            );
+        }
+
+        prevX = x;
+        prevY = y;
+        requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+});
+</script>
+
+</html>
